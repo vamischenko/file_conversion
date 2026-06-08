@@ -1,0 +1,63 @@
+{
+    "name": "fileconversion/fileconversion",
+    "description": "PHP 8.3 library for converting files between formats (images, spreadsheets, documents, presentations)",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["file", "conversion", "image", "excel", "csv", "markdown", "pdf", "ppt"],
+    "authors": [
+        {
+            "name": "FileConversion Contributors"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "phpoffice/phpspreadsheet": "^3.3",
+        "phpoffice/phppresentation": "^1.0",
+        "intervention/image": "^3.9",
+        "league/commonmark": "^2.5",
+        "dompdf/dompdf": "^3.0",
+        "phpoffice/phpword": "^1.3",
+        "league/flysystem": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "mockery/mockery": "^1.6",
+        "phpstan/phpstan": "^1.11",
+        "illuminate/support": "^11.0",
+        "illuminate/container": "^11.0",
+        "symfony/http-kernel": "^7.0",
+        "symfony/dependency-injection": "^7.0"
+    },
+    "suggest": {
+        "illuminate/support": "Required to use the Laravel bridge (ServiceProvider and Facade)",
+        "symfony/http-kernel": "Required to use the Symfony bridge (Bundle)",
+        "symfony/dependency-injection": "Required to use the Symfony bridge (DI Extension)",
+        "yiisoft/yii2": "Required to use the Yii2 bridge (Component)"
+    },
+    "autoload": {
+        "psr-4": {
+            "FileConversion\\": "src/",
+            "FileConversion\\Bridges\\": "bridges/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FileConversion\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "FileConversion\\Bridges\\Laravel\\FileConversionServiceProvider"
+            ],
+            "aliases": {
+                "FileConverter": "FileConversion\\Bridges\\Laravel\\Facades\\FileConverter"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

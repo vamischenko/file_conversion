@@ -1,0 +1,30 @@
+/vendor/
+/node_modules/
+
+# Composer
+composer.lock
+
+# PHPUnit
+/.phpunit.result.cache
+/.phpunit.cache
+/coverage/
+/coverage.xml
+
+# IDE
+/.idea/
+/.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/
+*.tmp
+*.temp
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
